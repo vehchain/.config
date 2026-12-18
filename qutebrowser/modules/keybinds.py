@@ -1,0 +1,5 @@
+config.bind(",r", "config-source")
+config.bind(",d", "config-cycle -t colors.webpage.darkmode.enabled true false")
+config.bind(",b", "config-cycle -p -t content.blocking.enabled true false")
+config.bind(",m", "spawn mpv {url}")
+config.bind(",M", "hint links spawn mpv {hint-url}")
