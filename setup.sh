@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env fish
 
 sudo pacman -S \
  sway swaybg pipewire pipewire-alsa pipewire-jack pipewire-pulse \
@@ -7,7 +7,7 @@ sudo pacman -S \
  terminus-font yad grim lxqt-policykit jq \
  mesa vulkan-icd-loader vulkan-tools vulkan-radeon \
  yazi neovim kitty noto-fonts-emoji ttf-iosevka-nerd ttf-iosevkaterm-nerd \
- clang openssh
+ clang openssh 
 
  #pipewire-openrc wireplumber-openrc pipewire-pulse-openrc \
  #lib32-mesa lib32-vulkan-icd-loader lib32-vulkan-radeon \
@@ -40,8 +40,12 @@ sudo chmod +x ~/.config/sway/handlers/metrics-desktop.sh
 sudo chmod +x ~/.config/sway/handlers/keyboard-switch-layout.sh
 sudo chmod +x ~/.config/sway/sway-run.sh
 
-grep -qxF '[ "$(tty)" = "/dev/tty1" ] && exec ~/.config/sway/sway-run.sh' ~/.zprofile || \
-echo '[ "$(tty)" = "/dev/tty1" ] && ~/.config/sway/sway-run.sh' >> ~/.zprofile
+mkdir -p ~/.config/fish/conf.d
+printf '%s\n' \
+ 'if status is-login' \
+ '    and test (tty) = /dev/tty1' \
+ '    ~/.config/sway/sway-run.sh' \
+ 'end' > ~/.config/fish/conf.d/sway.fish
 
 echo "The entire OS was sucessfully complety setup."
 echo "bye."

@@ -1,19 +1,19 @@
-#!/bin/sh
+#!/usr/bin/env fish
 
-while true; do
-  UP_OUTPUT=$(upower -i $(upower -e | grep 'BAT'))
-  PERCENTAGE=$(echo "$UP_OUTPUT" | grep 'percentage:' | awk '{print $2}')
-  ENERGY_RATE=$(echo "$UP_OUTPUT" | grep 'energy-rate:' | awk '{print $2, $3}')
+while true
+    set up_output (upower -i (upower -e | grep BAT) | string collect)
+    set percentage (echo "$up_output" | grep 'percentage:' | awk '{print $2}')
+    set energy_rate (echo "$up_output" | grep 'energy-rate:' | awk '{print $2, $3}')
 
-  if echo "$UP_OUTPUT" | grep -q 'state: *discharging'; then
-    TIME_INFO=$(echo "$UP_OUTPUT" | grep 'time to empty:' | awk '{print $4, $5}')
-  elif echo "$UP_OUTPUT" | grep -q 'state: *charging'; then
-    TIME_INFO=$(echo "$UP_OUTPUT" | grep 'time to full:' | awk '{print $4, $5}')
-  else
-    TIME_INFO="Full"
-  fi
+    if echo "$up_output" | grep -q 'state: *discharging'
+        set time_info (echo "$up_output" | grep 'time to empty:' | awk '{print $4, $5}')
+    else if echo "$up_output" | grep -q 'state: *charging'
+        set time_info (echo "$up_output" | grep 'time to full:' | awk '{print $4, $5}')
+    else
+        set time_info Full
+    end
 
-  DT_INFO=$(date +'%Y-%m-%d %X')
-  printf "| %s - ~%s - %s | %s |\n" "$PERCENTAGE" "$ENERGY_RATE" "$TIME_INFO" "$DT_INFO"
-  sleep 60
-done
+    set dt_info (date +'%Y-%m-%d %X')
+    printf "| %s - ~%s - %s | %s |\n" "$percentage" "$energy_rate" "$time_info" "$dt_info"
+    sleep 60
+end

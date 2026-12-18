@@ -1,7 +1,7 @@
-#!/bin/sh
+#!/usr/bin/env fish
 
-while true; do
-  DT_INFO=$(date +'%Y-%m-%d %X')
-  printf "| %s |\n" "$DT_INFO"
-  sleep 60
-done
+while true
+    set dt_info (date +'%Y-%m-%d %X')
+    printf "| %s |\n" "$dt_info"
+    sleep 60
+end

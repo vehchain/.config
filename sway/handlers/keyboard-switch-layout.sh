@@ -1,43 +1,31 @@
-#!/bin/sh
+#!/usr/bin/env fish
 
-function show_msg() {
-  yad \
-    --undecorated \
-    --no-buttons \
-    --fixed \
-    --skip-taskbar \
-    --no-focus \
-    --close-on-unfocus \
-    --timeout 1 \
-    --borders=10 \
-    --text=$1
-}
+function show_msg
+    yad \
+        --undecorated \
+        --no-buttons \
+        --fixed \
+        --skip-taskbar \
+        --no-focus \
+        --close-on-unfocus \
+        --timeout 1 \
+        --borders=10 \
+        --text="$argv[1]"
+end
 
-declare -A indices
+set names "English (US)" "Portuguese (Brazil)"
+set layouts us br
 
-indices["English (US)"]=0
-indices["Portuguese (Brazil)"]=1
+set curlayout (swaymsg -t get_inputs \
+    | jq -r '
+        .[]
+        | select(.type=="keyboard")
+        | .xkb_layout_names[.xkb_active_layout_index]
+    ' \
+    | head -n1)
 
-declare -A layouts
+set pos (contains -i -- "$curlayout" $names; or echo 0)
+set next (math "$pos % "(count $names)" + 1")
 
-layouts[0]="us"
-layouts[1]="br"
-
-curlayout=$(swaymsg -t get_inputs \
- | jq -r '
-   .[] 
-   | select(.type=="keyboard") 
-   | .xkb_layout_names[.xkb_active_layout_index]
- ' \
- | head -n1)
-
-indicessize=${#indices[@]}
-index=$((${indices[$curlayout]} + 1))
-
-if [ $index -ge $indicessize ]; then
-  index=0
-fi
-
-newlayout=${layouts[$index]}
-sway input type:keyboard xkb_layout $newlayout
-show_msg $newlayout
+swaymsg input type:keyboard xkb_layout $layouts[$next]
+show_msg $layouts[$next]

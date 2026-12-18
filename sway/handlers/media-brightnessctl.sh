@@ -1,33 +1,30 @@
-#!/bin/sh
+#!/usr/bin/env fish
 
-function get_display_percent() {
-  curr=$(brightnessctl get)
-  max=$(brightnessctl max)
-  echo $(echo "scale=2; ($curr / $max) * 100" | bc)
-}
+function get_display_percent
+    set curr (brightnessctl get)
+    set max (brightnessctl max)
+    echo "scale=2; ($curr / $max) * 100" | bc
+end
 
-function show_msg() {
-  yad \
-    --undecorated \
-    --no-buttons \
-    --fixed \
-    --skip-taskbar \
-    --no-focus \
-    --close-on-unfocus \
-    --timeout 1 \
-    --borders=10 \
-    --text=$1
-}
+function show_msg
+    yad \
+        --undecorated \
+        --no-buttons \
+        --fixed \
+        --skip-taskbar \
+        --no-focus \
+        --close-on-unfocus \
+        --timeout 1 \
+        --borders=10 \
+        --text="$argv[1]"
+end
 
-if [ "$OP" = "d+" ]; then
-  brightnessctl set +$BF%
-  label="$(get_display_percent)%"
-  show_msg $label
-fi
+switch "$OP"
+    case 'd+'
+        brightnessctl set +$BF%
+        show_msg (get_display_percent)%
 
-if [ "$OP" = "d-" ]; then
-  brightnessctl set $BF%-
-  percent=$(get_display_percent)
-  label="$percent%"
-  show_msg $label
-fi
+    case 'd-'
+        brightnessctl set $BF%-
+        show_msg (get_display_percent)%
+end
