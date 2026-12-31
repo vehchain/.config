@@ -11,7 +11,7 @@ if you copy this blindly and something breaks, that's expected.
 
 if you are new to sway, read the [sway guide wiki](https://github.com/swaywm/sway/wiki)
 
-## screenshots
+## screenshot
 
 <img width="1920" height="1080" src="images/img.png">
 
