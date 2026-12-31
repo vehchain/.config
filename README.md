@@ -13,7 +13,7 @@ if you are new to sway, read the [sway guide wiki](https://github.com/swaywm/swa
 
 ## screenshots
 
-<img width="1920" height="1080" src="images/img1.png">
+<img width="1920" height="1080" src="images/img.png">
 
 random configs that work on my machine.
 use at your own risk.
