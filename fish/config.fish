@@ -27,9 +27,6 @@ if status is-interactive
     alias ll 'ls -Alh --color=never'
     alias la 'ls -Alh --color=never'
     alias ls 'lsd --group-dirs first'
-    alias s 'yay -Ss'
-    alias i 'yay -S'
-    alias u 'yay -Syu'
     alias gpp 'g++ -o o'
     alias py python3
     alias y yazi
